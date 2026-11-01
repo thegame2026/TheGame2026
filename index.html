@@ -1,311 +1,456 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="./mainlogo.png">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080505">
-  <meta name="description" content="The Game 2026 Halloween Edition. The Convergence is progressing. The Hallow King has returned.">
-  <title>THE GAME 2026 Official Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>THE GAME 2026 | WINTER</title>
+    <meta name="description" content="The Game 2026 Winter Edition. A new chapter is approaching.">
+    <meta name="theme-color" content="#080d15">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-  <div class="fx fx-noise" aria-hidden="true"></div>
-  <div class="fx fx-scanlines" aria-hidden="true"></div>
-  <div class="fx fx-grid" aria-hidden="true"></div>
-  <div class="fx fx-vignette" aria-hidden="true"></div>
-  <div class="fx fx-redwash" aria-hidden="true"></div>
-  <div class="fx fx-fracture" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="particle-field" id="particleField" aria-hidden="true"></div>
-  <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="The Game 2026 home">
-      <span class="brand-mark">TG<span>26</span></span>
-      <span class="brand-copy">
-        <strong>THE GAME</strong>
-        <small>HALLOWEEN EDITION</small>
-      </span>
+<div class="background-glow"></div>
+<div class="snow-layer" id="snowLayer"></div>
+
+<header class="header" id="header">
+    <a href="#home" class="brand">
+        <span>THE GAME</span>
+        <small>2026</small>
     </a>
 
-    <div class="top-status">
-      <span class="live-dot"></span>
-      <span id="systemLabel">SYSTEM ONLINE</span>
-      <span class="top-divider"></span>
-      <span class="top-date" id="topDate">--. --. ----</span>
-    </div>
-  </header>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+    </button>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-eyebrow">
-        <span class="eyebrow-line"></span>
-        EVENT CONTROL // 2026
-        <span class="eyebrow-line"></span>
-      </div>
+    <nav class="navigation" id="navigation">
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#countdown" class="nav-link">COUNTDOWN</a>
+        <a href="#signal" class="nav-link">SIGNAL</a>
+        <a href="#story" class="nav-link">STORY</a>
+        <a href="#transmissions" class="nav-link">TRANSMISSIONS</a>
+    </nav>
+</header>
 
-      <h1 id="heroTitle">THE <span>CONVERGENCE</span></h1>
-      <p class="hero-subtitle" id="heroSubtitle">THE BOUNDARY IS FAILING.</p>
+<main>
 
-      <div class="hero-signal" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-    </section>
+    <!-- HERO -->
 
-    <section class="convergence-panel panel" id="convergencePanel" aria-labelledby="meterHeading">
-      <div class="panel-topline">
-        <span class="section-index">01 / ANOMALY MONITOR</span>
-        <span class="panel-live"><span class="live-dot"></span> LIVE FEED</span>
-      </div>
+    <section class="hero page-section" id="home">
 
-      <div class="meter-heading-row">
-        <div>
-          <p class="micro-label">WORLD INTEGRITY STATUS</p>
-          <h2 id="meterHeading">CONVERGENCE <span>METER</span></h2>
-        </div>
+        <div class="hero-image"></div>
+        <div class="hero-shade"></div>
 
-        <div class="meter-number-wrap" aria-live="polite">
-          <span class="meter-number" id="percentage">42</span>
-          <span class="meter-unit">%</span>
-        </div>
-      </div>
+        <div class="hero-content">
 
-      <div class="meter-state-row">
-        <span class="state-chip" id="meterStateChip">SIGNAL DETECTED</span>
-        <span class="meter-readout" id="meterReadout">CALCULATING TEMPORAL DRIFT...</span>
-      </div>
-
-      <div class="meter-track-shell">
-        <div class="meter-track-grid" aria-hidden="true"></div>
-
-        <div
-          class="meter-track"
-          id="meterTrack"
-          role="progressbar"
-          aria-label="Convergence progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="42"
-        >
-          <div class="meter-fill" id="meterFill">
-            <div class="meter-core"></div>
-            <div class="meter-sweep"></div>
-            <div class="meter-sparks" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i>
+            <div class="hero-status">
+                <span class="live-dot"></span>
+                <span>AN UNKNOWN SIGNAL HAS BEEN DETECTED</span>
             </div>
-          </div>
 
-          <div class="meter-marker marker-25"><span>25</span></div>
-          <div class="meter-marker marker-50"><span>50</span></div>
-          <div class="meter-marker marker-75"><span>75</span></div>
-          <div class="meter-marker marker-100"><span>100</span></div>
-        </div>
-      </div>
+            <div class="hero-title">
+                <h1>THE GAME</h1>
+                <div class="hero-year">2026</div>
+            </div>
 
-      <div class="meter-scale">
-        <span>STABLE</span>
-        <span>BREACH IMMINENT</span>
-        <span>FULL CONVERGENCE</span>
-      </div>
+            <div class="edition-title">— WINTER EDITION —</div>
 
-      <div class="meter-footer">
-        <div class="meter-footer-item">
-          <span class="footer-dot"></span>
-          <span>SEVERING ANCHORS</span>
-          <strong>COMPROMISED</strong>
-        </div>
+            <div class="hero-divider"></div>
 
-        <div class="meter-footer-item">
-          <span class="footer-dot"></span>
-          <span>ENTITY SIGNATURE</span>
-          <strong id="entitySignature">CONFIRMED</strong>
+            <p class="hero-description">
+                The Convergence is over.
+                The worlds have merged.
+                But something is still approaching.
+            </p>
+
+            <a href="#countdown" class="hero-button">
+                <span>DISCOVER WHAT'S NEXT</span>
+                <span>↓</span>
+            </a>
+
         </div>
 
-        <div class="meter-footer-item">
-          <span class="footer-dot"></span>
-          <span>LAST SYNC</span>
-          <strong id="lastSync">--:--:--</strong>
-        </div>
-      </div>
-            <div class="progress-estimates">
-        <div class="estimate-item">
-          <span class="estimate-label">PROGRESSION RATE</span>
-          <strong id="progressRate">CALCULATING...</strong>
+        <div class="hero-coordinates">
+            <span>WINTER PROTOCOL</span>
+            <span>TRANSMISSION ACTIVE</span>
+            <span>UNKNOWN ORIGIN</span>
         </div>
 
-        <div class="estimate-item">
-          <span class="estimate-label">NEXT MILESTONE</span>
-          <strong id="nextMilestone">CALCULATING...</strong>
+        <div class="hero-scroll">
+            <span>SCROLL TO INVESTIGATE</span>
+            <div></div>
         </div>
 
-        <div class="estimate-item">
-          <span class="estimate-label">ESTIMATED ARRIVAL</span>
-          <strong id="milestoneEta">CALCULATING...</strong>
-        </div>
-      </div>
     </section>
 
-    <section class="lower-grid">
-      <article class="countdown-panel panel" aria-labelledby="countdownTitle">
-        <div class="panel-topline">
-          <span class="section-index">02 / EVENT CLOCK</span>
-          <span class="tiny-cross" aria-hidden="true">+</span>
+
+    <!-- COUNTDOWN -->
+
+    <section class="countdown-section page-section" id="countdown">
+
+        <div class="section-label">
+            <span class="label-line"></span>
+            THE NEXT EVENT
+            <span class="label-line"></span>
         </div>
 
-        <p class="micro-label" id="countdownLabel">NEXT EVENT</p>
-        <h2 id="countdownTitle">THE NEXT <span>BREACH</span></h2>
+        <h2 class="countdown-heading">
+            THE FROST IS <span>COMING.</span>
+        </h2>
 
-        <p class="countdown-description" id="countdownDescription">
-          The signal is spreading. Further instability is expected.
+        <p class="countdown-description">
+            A new chapter is approaching.
+            Prepare for the beginning of the Winter Edition.
         </p>
 
-        <div class="countdown" id="countdown" aria-live="off">
-          <div class="time-unit"><strong id="days">00</strong><span>DAYS</span></div>
-          <b class="time-separator">:</b>
-          <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
-          <b class="time-separator">:</b>
-          <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
-          <b class="time-separator">:</b>
-          <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+        <div class="countdown-status">
+            <span class="live-dot"></span>
+            <span id="countdownStatus">WINTER OPENING / DATE TO BE ANNOUNCED</span>
         </div>
 
-        <div class="countdown-bottom">
-          <span class="countdown-marker"></span>
-          <span id="countdownFooter">TEMPORAL READING ACTIVE</span>
+        <div class="countdown-grid" id="countdownGrid">
+
+            <div class="time-unit">
+                <div class="time-number" id="days">--</div>
+                <div class="time-label">DAYS</div>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <div class="time-unit">
+                <div class="time-number" id="hours">--</div>
+                <div class="time-label">HOURS</div>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <div class="time-unit">
+                <div class="time-number" id="minutes">--</div>
+                <div class="time-label">MINUTES</div>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <div class="time-unit">
+                <div class="time-number" id="seconds">--</div>
+                <div class="time-label">SECONDS</div>
+            </div>
+
         </div>
-      </article>
 
-      <article class="signal-panel panel" aria-labelledby="signalTitle">
-        <div class="panel-topline">
-          <span class="section-index">03 / SIGNAL ANALYSIS</span>
-          <span class="signal-status" id="signalStatus">UNSTABLE</span>
+        <div class="countdown-footer">
+            <span>THE GAME 2026</span>
+            <span id="eventDate">EVENT DATE UNCONFIRMED</span>
+            <span>WINTER EDITION</span>
         </div>
 
-        <div class="signal-title-row">
-          <div>
-            <p class="micro-label">UNIDENTIFIED TRANSMISSION</p>
-            <h2 id="signalTitle">INCOMING <span>SIGNAL</span></h2>
-          </div>
-
-          <div class="signal-icon" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
+        <div class="countdown-complete" id="countdownComplete" hidden>
+            <h3>THE WAIT IS OVER.</h3>
+            <p>The Winter Edition has begun.</p>
         </div>
 
-        <blockquote id="eventMessage">"The boundary is weakening."</blockquote>
-        <div class="signal-divider"></div>
-
-        <div class="signal-meta">
-          <span>ORIGIN</span>
-          <strong id="signalOrigin">UNKNOWN / HOLLOW</strong>
-        </div>
-
-        <div class="signal-meta">
-          <span>AUTHENTICATION</span>
-          <strong class="danger-text" id="signalAuth">NOT REQUIRED</strong>
-        </div>
-      </article>
     </section>
 
-    <section class="quest-section" aria-labelledby="questHeading">
-      <div class="section-heading">
-        <div>
-          <p class="micro-label">EVENT TRANSMISSIONS</p>
-          <h2 id="questHeading">THE <span>QUEST LOG</span></h2>
+
+    <!-- SIGNAL -->
+
+    <section class="signal-section page-section" id="signal">
+
+        <div class="signal-grid">
+
+            <div class="signal-information">
+
+                <div class="section-index">01 / UNKNOWN TRANSMISSION</div>
+
+                <h2>SOMETHING IS<br><span>OUT THERE.</span></h2>
+
+                <p>
+                    Following the Hallowed Convergence, an unknown
+                    transmission has begun appearing across the world.
+                </p>
+
+                <p>
+                    Its origin remains unclear. Its purpose is unknown.
+                    But one thing is certain: the signal has not stopped.
+                </p>
+
+                <div class="signal-readout">
+                    <span class="readout-label">CURRENT STATUS</span>
+                    <span class="readout-value" id="signalStatus">SIGNAL DETECTED</span>
+                </div>
+
+            </div>
+
+            <div class="signal-monitor">
+
+                <div class="monitor-header">
+                    <span>TRANSMISSION MONITOR</span>
+                    <span class="monitor-indicator">
+                        <span class="live-dot"></span> ACTIVE
+                    </span>
+                </div>
+
+                <div class="monitor-screen">
+
+                    <div class="monitor-grid"></div>
+
+                    <div class="signal-circle circle-one"></div>
+                    <div class="signal-circle circle-two"></div>
+                    <div class="signal-circle circle-three"></div>
+
+                    <div class="signal-crosshair"></div>
+
+                    <div class="signal-wave" id="signalWave">
+                        <svg viewBox="0 0 600 160" preserveAspectRatio="none">
+                            <path class="wave-path" d="
+                                M0 80
+                                L35 80 L45 72 L55 88 L70 80
+                                L110 80 L120 30 L130 130 L140 80
+                                L190 80 L200 72 L210 88 L220 80
+                                L265 80 L275 20 L285 140 L295 80
+                                L340 80 L350 74 L360 86 L370 80
+                                L410 80 L420 45 L430 115 L440 80
+                                L490 80 L500 70 L510 90 L520 80
+                                L600 80
+                            "/>
+                        </svg>
+                    </div>
+
+                    <div class="monitor-coordinates">
+                        <span>FREQUENCY: UNKNOWN</span>
+                        <span>ORIGIN: UNKNOWN</span>
+                    </div>
+
+                </div>
+
+                <div class="monitor-footer">
+                    <span>INCOMING TRANSMISSION</span>
+                    <span class="blinking">LISTENING...</span>
+                </div>
+
+            </div>
+
         </div>
 
-        <p class="section-side-note">
-          TRACKING KNOWN ACTIVITY<br>
-          DO NOT TRUST UNVERIFIED SIGNALS
-        </p>
-      </div>
+        <div class="signal-message">
+            <span class="message-label">RECOVERED TRANSMISSION / 001</span>
+            <p>THE WORLD HAS CHANGED. THE FROST REMAINS.</p>
+            <span class="message-footer">END OF TRANSMISSION</span>
+        </div>
 
-      <div class="quest-grid" id="questGrid"></div>
     </section>
-  </main>
 
-  <footer class="footer">
-    <span>THE GAME 2026</span>
-    <span class="footer-center"><i></i> THE SYSTEM IS STILL WATCHING</span>
-    <span>HALLOWEEN // 2026</span>
-  </footer>
 
-  <aside class="anomaly-notice" id="anomalyNotice" aria-live="polite" aria-atomic="true">
-    <div class="notice-side">
-      <span class="notice-pulse"></span>
-      <span class="notice-index" id="noticeIndex">A-01</span>
-    </div>
+    <!-- STORY -->
 
-    <div class="notice-main">
-      <div class="notice-header">
-        <span id="anomalyLabel">SYSTEM ANOMALY</span>
-        <span id="anomalyTimestamp">--:--:--</span>
-      </div>
-      <p id="anomalyText">Unusual activity detected.</p>
-    </div>
+    <section class="story-section page-section" id="story">
 
-    <div class="notice-edge" aria-hidden="true">!</div>
-  </aside>
+        <div class="section-label">
+            <span class="label-line"></span>
+            THE STORY SO FAR
+            <span class="label-line"></span>
+        </div>
 
-  <div class="system-caption" id="systemCaption">
-    MONITORING REALITY INTEGRITY <span>///</span> 0x00
-  </div>
+        <div class="story-content">
 
-  <!-- TEST CONTROLS: hide these before the production launch. -->
-  <div class="test-controls" id="testControls" hidden aria-label="Convergence test controls">
-    <span class="test-label">TEST MODE</span>
-    <button type="button" id="testApproachButton">Test 92% Approach</button>
-    <button type="button" id="testTriggerButton">Trigger 100% Event</button>
-    <button type="button" id="testResetButton">Reset Test</button>
-  </div>
+            <div class="story-image">
+                <span>01 / THE HALLOWED CONVERGENCE</span>
+            </div>
 
-  <!-- FULL-SCREEN CONVERGENCE EVENT -->
-  <section
-    class="convergence-takeover"
-    id="convergenceTakeover"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="takeoverTitle"
-    aria-describedby="takeoverSubtitle"
-    hidden
-  >
-    <div class="takeover-content">
-      <div class="takeover-crosshair" aria-hidden="true"></div>
+            <div class="story-text">
 
-      <p class="takeover-kicker" id="takeoverKicker">
-        THE GAME 2026 // REALITY INTEGRITY: 0%
-      </p>
+                <div class="section-index">NOVEMBER 01, 2026</div>
 
-      <h2 class="takeover-title" id="takeoverTitle">
-        THE MERGE <span>IS HERE.</span>
-      </h2>
+                <h2>THE WORLDS<br><span>HAVE MERGED.</span></h2>
 
-      <p class="takeover-subtitle" id="takeoverSubtitle">
-        THE BOUNDARIES BETWEEN WORLDS HAVE COLLAPSED.
-      </p>
+                <p>
+                    The Hallowed Convergence has reached its end.
+                    The boundaries between the Hallowed Realm and
+                    the normal world have fallen.
+                </p>
 
-      <div class="takeover-status" id="takeoverStatus">
-        TWO REALITIES // ONE WORLD
-      </div>
+                <p>
+                    The Hallow King remains victorious.
+                    The world was not saved, and the consequences
+                    of the Convergence are only beginning.
+                </p>
 
-      <div class="takeover-coordinates">
-        SIGNAL LOST <span>///</span> WORLD STATE: IRREVERSIBLE
-      </div>
+                <p>
+                    Now, an eternal frost begins to consume the
+                    world. What happens next remains unknown.
+                </p>
 
-      <button type="button" class="takeover-reset" id="takeoverResetButton">
-        RESET TEST TRANSMISSION
-      </button>
-    </div>
-  </section>
+                <a href="#archive" class="text-link">EXPLORE THE ARCHIVE →</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WINTER PREVIEW -->
+
+    <section class="winter-section page-section" id="winter">
+
+        <div class="winter-background"></div>
+
+        <div class="winter-content">
+
+            <div class="section-index">02 / THE NEXT CHAPTER</div>
+
+            <h2>ETERNAL<br><span>FROST.</span></h2>
+
+            <p>
+                A familiar world, transformed by the aftermath
+                of the Convergence. Frozen landscapes, corrupted
+                environments and something hidden beneath the ice.
+            </p>
+
+            <div class="winter-tags">
+                <span>FROZEN WORLD</span>
+                <span>HALLOWED CORRUPTION</span>
+                <span>UNKNOWN THREAT</span>
+            </div>
+
+            <div class="development-status">
+                <span class="live-dot"></span>
+                WINTER DEVELOPMENT IN PROGRESS
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSMISSIONS -->
+
+    <section class="transmissions-section page-section" id="transmissions">
+
+        <div class="section-heading">
+            <div class="section-index">03 / SIGNAL LOG</div>
+            <h2>RECENT <span>TRANSMISSIONS.</span></h2>
+            <p>RECOVERED DATA AND PROJECT UPDATES.</p>
+        </div>
+
+        <div class="transmission-list" id="transmissionList">
+
+            <article class="transmission-entry">
+                <div class="transmission-number">001</div>
+                <div class="transmission-body">
+                    <span class="entry-category">WORLD STATUS</span>
+                    <h3>THE CONVERGENCE IS COMPLETE</h3>
+                    <p>The Hallowed Realm and the normal world have merged.</p>
+                </div>
+                <div class="entry-date">01.11.2026</div>
+            </article>
+
+            <article class="transmission-entry">
+                <div class="transmission-number">002</div>
+                <div class="transmission-body">
+                    <span class="entry-category">DEVELOPMENT</span>
+                    <h3>WINTER DEVELOPMENT BEGINS</h3>
+                    <p>The next phase of The Game 2026 enters development.</p>
+                </div>
+                <div class="entry-date">01.11.2026</div>
+            </article>
+
+            <article class="transmission-entry">
+                <div class="transmission-number">003</div>
+                <div class="transmission-body">
+                    <span class="entry-category">UNKNOWN SIGNAL</span>
+                    <h3>TRANSMISSION DETECTED</h3>
+                    <p>An unidentified signal has appeared. Its origin remains unknown.</p>
+                </div>
+                <div class="entry-date">UNKNOWN</div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARCHIVE -->
+
+    <section class="archive-section page-section" id="archive">
+
+        <div class="section-heading">
+            <div class="section-index">04 / PROJECT HISTORY</div>
+            <h2>THE <span>ARCHIVE.</span></h2>
+            <p>EVERYTHING THAT BROUGHT US HERE.</p>
+        </div>
+
+        <div class="archive-grid">
+
+            <article class="archive-card">
+                <div class="archive-image halloween-image">
+                    <span>2026 / HALLOWEEN</span>
+                </div>
+                <div class="archive-details">
+                    <span class="archive-category">PREVIOUS CHAPTER</span>
+                    <h3>THE HALLOWED EDITION</h3>
+                    <p>The events, quests and discoveries of October 2026.</p>
+                    <a href="#story" class="text-link">VIEW HISTORY →</a>
+                </div>
+            </article>
+
+            <article class="archive-card">
+                <div class="archive-image convergence-image">
+                    <span>2026 / NOVEMBER 01</span>
+                </div>
+                <div class="archive-details">
+                    <span class="archive-category">MAJOR EVENT</span>
+                    <h3>HALLOWED CONVERGENCE</h3>
+                    <p>The final confrontation and the merging of the worlds.</p>
+                    <a href="#story" class="text-link">VIEW HISTORY →</a>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div>
+                <div class="footer-logo">THE GAME <span>2026</span></div>
+                <p>THE WORLD HAS CHANGED.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">HOME</a>
+                <a href="#countdown">COUNTDOWN</a>
+                <a href="#signal">SIGNAL</a>
+                <a href="#story">STORY</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>THE GAME 2026</span>
+            <span>WINTER EDITION</span>
+            <span>AN EVENT ON BLACKMAGICCRAFT</span>
+        </div>
+
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
 </body>
 </html>
