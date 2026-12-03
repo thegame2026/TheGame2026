@@ -1,395 +1,430 @@
 
-/* =========================================
-   THE GAME 2026
-   WINTER EDITION — MAIN JAVASCRIPT
-========================================= */
+// ==========================================
+// THE GAME 2026
+// A MINECRAFT CHRISTMAS EXPERIENCE
+// ==========================================
 
 
-/* =========================================
-   CONFIGURATION
-========================================= */
+// ==========================================
+// NAVIGATION
+// ==========================================
 
-const GAME_CONFIG = {
-
-    // Set the confirmed Winter opening date.
-    // Format: YYYY-MM-DDTHH:mm:ss+01:00
-    // Example format only, not an actual event date.
-
-    winterEventDate: "",
-
-    // Signal presentation
-    signalStatus: "SIGNAL DETECTED",
-
-    // Number of snow particles
-    snowDesktop: 65,
-    snowMobile: 25
-
-};
+const navbar = document.getElementById("navbar");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
 
-/* =========================================
-   INITIALIZATION
-========================================= */
+// Mobile menu
 
-document.addEventListener("DOMContentLoaded", () => {
+menuToggle.addEventListener("click", () => {
 
-    initializeNavigation();
-    initializeCountdown();
-    initializeSnowfall();
-    initializeScrollAnimations();
-    initializeActiveNavigation();
-    initializeHeader();
-    initializeSignal();
+    navLinks.classList.toggle("active");
+    menuToggle.classList.toggle("active");
 
-    console.log(
-        "%cTHE GAME 2026",
-        "font-size:25px;font-weight:900;color:#c5edff;"
-    );
+    const isOpen = navLinks.classList.contains("active");
 
-    console.log(
-        "%cWINTER EDITION // TRANSMISSION ACTIVE",
-        "font-size:11px;letter-spacing:3px;color:#67b9e9;"
-    );
+    document.body.classList.toggle("menu-open", isOpen);
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
 
 });
 
 
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
+// Close menu after navigating
 
-function initializeNavigation() {
+navLinks.querySelectorAll("a").forEach(link => {
 
-    const toggle = document.getElementById("menuToggle");
-    const navigation = document.getElementById("navigation");
+    link.addEventListener("click", () => {
 
-    if (!toggle || !navigation) return;
+        navLinks.classList.remove("active");
+        menuToggle.classList.remove("active");
 
-    toggle.addEventListener("click", () => {
+        document.body.classList.remove("menu-open");
 
-        const isOpen = navigation.classList.toggle("open");
-
-        toggle.classList.toggle("active", isOpen);
-        toggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-expanded", "false");
 
     });
 
-    navigation.querySelectorAll("a").forEach(link => {
+});
 
-        link.addEventListener("click", () => {
 
-            navigation.classList.remove("open");
-            toggle.classList.remove("active");
-            toggle.setAttribute("aria-expanded", "false");
+// Navbar scroll effect
 
-        });
+function updateNavbar() {
 
-    });
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
 
-    document.addEventListener("click", event => {
+}
 
-        if (
-            !navigation.contains(event.target) &&
-            !toggle.contains(event.target)
-        ) {
+window.addEventListener("scroll", updateNavbar, { passive: true });
 
-            navigation.classList.remove("open");
-            toggle.classList.remove("active");
-            toggle.setAttribute("aria-expanded", "false");
+updateNavbar();
 
-        }
 
-    });
+// ==========================================
+// CINEMATIC SNOW EFFECT
+// ==========================================
+
+const canvas = document.getElementById("snow-canvas");
+const ctx = canvas.getContext("2d");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let snowflakes = [];
+let animationFrame = null;
+
+const isMobile = () => window.innerWidth < 760;
+
+function resizeCanvas() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    createSnow();
 
 }
 
 
-/* =========================================
-   COUNTDOWN ENGINE
-========================================= */
+function createSnow() {
 
-function initializeCountdown() {
+    snowflakes = [];
 
-    const elements = {
-        days: document.getElementById("days"),
-        hours: document.getElementById("hours"),
-        minutes: document.getElementById("minutes"),
-        seconds: document.getElementById("seconds")
-    };
+    const amount = isMobile() ? 40 : 100;
 
-    const status = document.getElementById("countdownStatus");
-    const eventDate = document.getElementById("eventDate");
-    const grid = document.getElementById("countdownGrid");
-    const complete = document.getElementById("countdownComplete");
+    for (let i = 0; i < amount; i++) {
 
-    if (!grid || !status) return;
+        snowflakes.push({
 
-    const targetDate = GAME_CONFIG.winterEventDate
-        ? new Date(GAME_CONFIG.winterEventDate)
-        : null;
+            x: Math.random() * window.innerWidth,
 
-    // No date has been configured.
+            y: Math.random() * window.innerHeight,
 
-    if (!targetDate || Number.isNaN(targetDate.getTime())) {
+            size: Math.random() * 3 + 1,
 
-        grid.hidden = true;
-        complete.hidden = true;
+            speed: Math.random() * 1.2 + 0.35,
 
-        status.textContent = "WINTER OPENING / DATE TO BE ANNOUNCED";
+            drift: Math.random() * 0.7 - 0.35,
 
-        if (eventDate) {
-            eventDate.textContent = "EVENT DATE UNCONFIRMED";
-        }
+            opacity: Math.random() * 0.55 + 0.2,
 
-        return;
+            phase: Math.random() * Math.PI * 2
 
-    }
-
-    grid.hidden = false;
-
-    if (eventDate) {
-
-        eventDate.textContent = targetDate.toLocaleString("en-GB", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            timeZoneName: "short"
         });
 
     }
 
-    function updateCountdown() {
-
-        const now = Date.now();
-        const difference = targetDate.getTime() - now;
-
-        if (difference <= 0) {
-
-            grid.hidden = true;
-            complete.hidden = false;
-
-            status.textContent = "WINTER OPENING / EVENT STARTED";
-
-            return false;
-
-        }
-
-        const days = Math.floor(
-            difference / (1000 * 60 * 60 * 24)
-        );
-
-        const hours = Math.floor(
-            (difference / (1000 * 60 * 60)) % 24
-        );
-
-        const minutes = Math.floor(
-            (difference / (1000 * 60)) % 60
-        );
-
-        const seconds = Math.floor(
-            (difference / 1000) % 60
-        );
-
-        elements.days.textContent = String(days).padStart(2, "0");
-        elements.hours.textContent = String(hours).padStart(2, "0");
-        elements.minutes.textContent = String(minutes).padStart(2, "0");
-        elements.seconds.textContent = String(seconds).padStart(2, "0");
-
-        return true;
-
-    }
-
-    updateCountdown();
-
-    const countdownInterval = setInterval(() => {
-
-        if (!updateCountdown()) {
-            clearInterval(countdownInterval);
-        }
-
-    }, 1000);
-
 }
 
 
-/* =========================================
-   SNOWFALL SYSTEM
-========================================= */
+function drawSnow() {
 
-function initializeSnowfall() {
-
-    const layer = document.getElementById("snowLayer");
-
-    if (!layer) return;
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion) return;
-
-    const mobile = window.innerWidth < 600;
-
-    const count = mobile
-        ? GAME_CONFIG.snowMobile
-        : GAME_CONFIG.snowDesktop;
-
-    for (let i = 0; i < count; i++) {
-
-        const snowflake = document.createElement("span");
-
-        snowflake.className = "snowflake";
-
-        const size = Math.random() * 3 + 1;
-        const duration = Math.random() * 15 + 10;
-        const delay = Math.random() * -25;
-
-        snowflake.style.left = `${Math.random() * 100}%`;
-        snowflake.style.width = `${size}px`;
-        snowflake.style.height = `${size}px`;
-        snowflake.style.opacity = Math.random() * .6 + .2;
-        snowflake.style.animationDuration = `${duration}s`;
-        snowflake.style.animationDelay = `${delay}s`;
-
-        layer.appendChild(snowflake);
-
-    }
-
-}
-
-
-/* =========================================
-   SIGNAL SYSTEM
-========================================= */
-
-function initializeSignal() {
-
-    const status = document.getElementById("signalStatus");
-
-    if (!status) return;
-
-    status.textContent = GAME_CONFIG.signalStatus;
-
-    // The waveform is animated through CSS.
-    // Its visual animation does not represent
-    // an actual measured signal strength.
-
-}
-
-
-/* =========================================
-   SCROLL REVEAL
-========================================= */
-
-function initializeScrollAnimations() {
-
-    const elements = document.querySelectorAll(
-        ".section-heading, .story-content, " +
-        ".signal-grid, .signal-message, " +
-        ".winter-content, .transmission-entry, " +
-        ".archive-card"
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
     );
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+    snowflakes.forEach(snow => {
 
-    if (reducedMotion) return;
+        snow.phase += 0.008;
 
-    elements.forEach(element => {
-        element.classList.add("reveal");
+        snow.x += snow.drift + Math.sin(snow.phase) * 0.25;
+
+        snow.y += snow.speed;
+
+        // Pixel-inspired snow particles
+
+        ctx.fillStyle = `rgba(235, 246, 255, ${snow.opacity})`;
+
+        ctx.fillRect(
+            Math.round(snow.x),
+            Math.round(snow.y),
+            snow.size,
+            snow.size
+        );
+
+        // Reposition snow after it leaves the screen
+
+        if (snow.y > window.innerHeight + 10) {
+
+            snow.y = -10;
+            snow.x = Math.random() * window.innerWidth;
+
+        }
+
+        if (snow.x > window.innerWidth + 10) {
+            snow.x = -10;
+        }
+
+        if (snow.x < -10) {
+            snow.x = window.innerWidth + 10;
+        }
+
     });
 
-    const observer = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("visible");
-
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.12
-    });
-
-    elements.forEach(element => {
-        observer.observe(element);
-    });
+    animationFrame = requestAnimationFrame(drawSnow);
 
 }
 
 
-/* =========================================
-   ACTIVE NAVIGATION
-========================================= */
+resizeCanvas();
 
-function initializeActiveNavigation() {
+if (!reducedMotion) {
+    drawSnow();
+}
 
-    const sections = document.querySelectorAll(".page-section");
-    const links = document.querySelectorAll(".nav-link");
+window.addEventListener("resize", resizeCanvas);
 
-    if (!sections.length || !links.length) return;
 
-    const observer = new IntersectionObserver(entries => {
+// ==========================================
+// SCROLL REVEAL ANIMATIONS
+// ==========================================
 
-        entries.forEach(entry => {
+const revealElements = document.querySelectorAll(".reveal");
 
-            if (!entry.isIntersecting) return;
+if ("IntersectionObserver" in window && !reducedMotion) {
 
-            const id = entry.target.id;
+    const observer = new IntersectionObserver(
+        (entries, observerInstance) => {
 
-            links.forEach(link => {
+            entries.forEach(entry => {
 
-                const active = link.getAttribute("href") === `#${id}`;
+                if (entry.isIntersecting) {
 
-                link.classList.toggle("active", active);
+                    entry.target.classList.add("visible");
+
+                    observerInstance.unobserve(entry.target);
+
+                }
 
             });
 
-        });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -30px 0px"
+        }
+    );
 
-    }, {
-        rootMargin: "-25% 0px -55% 0px"
+    revealElements.forEach(element => {
+        observer.observe(element);
     });
 
-    sections.forEach(section => {
-        observer.observe(section);
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
     });
 
 }
 
 
-/* =========================================
-   HEADER SCROLL EFFECT
-========================================= */
+// ==========================================
+// IMAGE PLACEHOLDERS
+// ==========================================
 
-function initializeHeader() {
+const websiteImages = document.querySelectorAll(
+    ".hero-background img, " +
+    ".showcase-image img, " +
+    ".build-image img, " +
+    ".atmosphere-image img, " +
+    ".train-showcase-image img, " +
+    ".gallery-image img, " +
+    ".final-background img"
+);
 
-    const header = document.getElementById("header");
 
-    if (!header) return;
+function markMissingImage(img) {
 
-    function updateHeader() {
+    img.parentElement.classList.add("missing-image");
 
-        header.classList.toggle(
-            "header-scrolled",
-            window.scrollY > 50
-        );
+}
 
+
+websiteImages.forEach(img => {
+
+    img.addEventListener("error", () => {
+        markMissingImage(img);
+    });
+
+    // Handle cached or already failed images
+
+    if (img.complete && img.naturalWidth === 0) {
+        markMissingImage(img);
     }
 
-    updateHeader();
+});
 
-    window.addEventListener("scroll", updateHeader, {
-        passive: true
-    });
+
+// ==========================================
+// CINEMATIC SCREENSHOT GALLERY
+// ==========================================
+
+const lightbox = document.getElementById("lightbox");
+
+const lightboxImage = document.getElementById("lightboxImage");
+
+const lightboxClose = document.getElementById("lightboxClose");
+
+const lightboxPrev = document.getElementById("lightboxPrev");
+
+const lightboxNext = document.getElementById("lightboxNext");
+
+const lightboxCounter = document.getElementById("lightboxCounter");
+
+const galleryButtons = [
+    ...document.querySelectorAll("[data-lightbox]")
+];
+
+let currentImage = 0;
+
+
+function openLightbox(index) {
+
+    currentImage = index;
+
+    updateLightbox();
+
+    lightbox.classList.add("active");
+
+    lightbox.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
 
 }
+
+
+function closeLightbox() {
+
+    lightbox.classList.remove("active");
+
+    lightbox.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+}
+
+
+function updateLightbox() {
+
+    const button = galleryButtons[currentImage];
+
+    if (!button) return;
+
+    lightboxImage.src = button.dataset.lightbox;
+
+    lightboxImage.alt =
+        button.querySelector("img")?.alt || "Christmas screenshot";
+
+    lightboxCounter.textContent =
+        `${String(currentImage + 1).padStart(2, "0")} / ${String(galleryButtons.length).padStart(2, "0")}`;
+
+}
+
+
+function nextImage() {
+
+    currentImage++;
+
+    if (currentImage >= galleryButtons.length) {
+        currentImage = 0;
+    }
+
+    updateLightbox();
+
+}
+
+
+function previousImage() {
+
+    currentImage--;
+
+    if (currentImage < 0) {
+        currentImage = galleryButtons.length - 1;
+    }
+
+    updateLightbox();
+
+}
+
+
+// Open gallery images
+
+galleryButtons.forEach((button, index) => {
+
+    button.addEventListener("click", () => {
+        openLightbox(index);
+    });
+
+});
+
+
+// Gallery controls
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightboxNext.addEventListener("click", nextImage);
+
+lightboxPrev.addEventListener("click", previousImage);
+
+
+// Close when clicking outside the image
+
+lightbox.addEventListener("click", event => {
+
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+
+});
+
+
+// Keyboard controls
+
+document.addEventListener("keydown", event => {
+
+    if (!lightbox.classList.contains("active")) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+    if (event.key === "ArrowRight") {
+        nextImage();
+    }
+
+    if (event.key === "ArrowLeft") {
+        previousImage();
+    }
+
+});
+
+
+// ==========================================
+// PAGE LOADED
+// ==========================================
+
+console.log(
+    "%c THE GAME 2026 ",
+    "background:#27714c;color:white;font-size:16px;font-weight:bold;padding:10px;"
+);
+
+console.log(
+    "A Minecraft Christmas Experience loaded successfully."
+);
