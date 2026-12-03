@@ -4172,3 +4172,81 @@ main,
     }
 
 }
+
+/* ==========================================
+   LOGO SIZE FIX
+   Prevent oversized and stretched logos
+========================================== */
+
+/* Small navigation logo */
+
+.navbar .brand-logo {
+    display: block !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+    max-width: 42px !important;
+    max-height: 42px !important;
+    object-fit: contain !important;
+}
+
+
+/* Long logo in closing section */
+
+.final-content img.final-logo {
+    display: block !important;
+
+    width: min(420px, 80%) !important;
+    max-width: 420px !important;
+
+    height: auto !important;
+    max-height: 100px !important;
+
+    object-fit: contain !important;
+
+    margin: 0 auto 30px !important;
+}
+
+
+/* Long logo in footer */
+
+.footer-main img.footer-logo {
+    display: block !important;
+
+    width: 200px !important;
+    max-width: 200px !important;
+
+    height: auto !important;
+    max-height: 55px !important;
+
+    object-fit: contain !important;
+}
+
+
+/* Keep footer logo container under control */
+
+.footer-wordmark {
+    display: flex !important;
+    width: fit-content;
+    max-width: 220px;
+    flex-shrink: 0;
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 760px) {
+
+    .final-content img.final-logo {
+        width: 85% !important;
+        max-width: 340px !important;
+        max-height: 75px !important;
+    }
+
+    .footer-main img.footer-logo {
+        width: 175px !important;
+        max-width: 175px !important;
+        max-height: 48px !important;
+    }
+
+}
