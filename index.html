@@ -1,35 +1,58 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>A Minecraft Christmas | The Game 2026</title>
-    <meta name="description" content="Discover a festive Minecraft Christmas experience by The Game 2026.">
 
+    <meta name="description"
+          content="Discover a festive Minecraft Christmas experience by The Game 2026.">
+
+    <meta name="theme-color" content="#080e17">
+
+    <!-- BROWSER TAB LOGO -->
+    <link rel="icon" type="image/png" href="./logo-small.png">
+    <link rel="apple-touch-icon" href="./logo-small.png">
+
+    <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- STYLESHEET -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<!-- SNOW EFFECT -->
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+
+<!-- ==========================================
+     NAVIGATION
+========================================== -->
 
 <nav class="navbar" id="navbar">
 
     <a href="#home" class="brand">
-    <img src="logo.png" alt="The Game 2026 Logo" class="brand-logo">
 
-    <span class="brand-text">
-        <strong>THE GAME <span>2026</span></strong>
-        <small>A SPECIAL EXPERIENCE</small>
-    </span>
-</a>
+        <img
+            src="./logo-small.png"
+            alt="The Game 2026"
+            class="brand-logo"
+        >
+
+        <span class="brand-text">
+            <strong>THE GAME <span>2026</span></strong>
+            <small>A SPECIAL EXPERIENCE</small>
+        </span>
+
+    </a>
 
     <div class="nav-links" id="navLinks">
         <a href="#home">HOME</a>
@@ -43,10 +66,15 @@
         ENTER THE WORLD <span>↗</span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false">
+
         <span></span>
         <span></span>
         <span></span>
+
     </button>
 
 </nav>
@@ -54,12 +82,15 @@
 
 <main>
 
-<!-- HERO -->
+
+<!-- ==========================================
+     HERO SECTION
+========================================== -->
 
 <header class="hero" id="home">
 
     <div class="hero-background">
-        <img src="hero-village.jpg"
+        <img src="./hero-village.jpg"
              alt="Minecraft Christmas destination">
     </div>
 
@@ -75,7 +106,9 @@
 
         <div class="hero-title-wrapper">
 
-            <p class="hero-pretitle">THE GAME 2026 PRESENTS</p>
+            <p class="hero-pretitle">
+                THE GAME 2026 PRESENTS
+            </p>
 
             <h1>
                 A VERY
@@ -147,19 +180,28 @@
 </header>
 
 
-<!-- DECORATIVE STRIP -->
+<!-- ==========================================
+     DECORATIVE STRIP
+========================================== -->
 
 <div class="block-strip">
+
     <span>✦</span>
     <p>MADE FOR THE CHRISTMAS SEASON</p>
+
     <span class="strip-divider">/</span>
+
     <p>THE GAME 2026</p>
+
     <span>✦</span>
     <p>EXPLORE SOMETHING FESTIVE</p>
+
 </div>
 
 
-<!-- ABOUT -->
+<!-- ==========================================
+     ABOUT SECTION
+========================================== -->
 
 <section class="about section" id="about">
 
@@ -173,7 +215,9 @@
 
         <div class="about-heading reveal">
 
-            <p class="small-tag">A LITTLE SOMETHING SPECIAL</p>
+            <p class="small-tag">
+                A LITTLE SOMETHING SPECIAL
+            </p>
 
             <h2>
                 CHRISTMAS,<br>
@@ -204,10 +248,9 @@
             </p>
 
             <p>
-                Step into Santa's festive headquarters.
-                Explore Santa's place, 
-                discover the elves,
-                and take a closer look at the preparation for christmas!
+                Visit Santa's place, take a look at his
+                sleigh, explore the smaller buildings or
+                try out the Christmas Train minigame.
             </p>
 
             <a href="#explore" class="inline-link">
@@ -219,10 +262,12 @@
 
     </div>
 
+    <!-- WIDE WORLD SCREENSHOT -->
+
     <div class="about-showcase reveal">
 
         <div class="showcase-image">
-            <img src="christmas-overview.jpg"
+            <img src="./christmas-overview.jpg"
                  alt="Overview of the Minecraft Christmas world"
                  loading="lazy">
         </div>
@@ -243,7 +288,9 @@
 </section>
 
 
-<!-- EXPLORE LOCATIONS -->
+<!-- ==========================================
+     EXPLORE THE BUILDS
+========================================== -->
 
 <section class="explore section" id="explore">
 
@@ -256,11 +303,19 @@
     <div class="section-heading reveal">
 
         <div>
-            <p class="small-tag">YOUR NEXT DESTINATION</p>
-            <h2>EXPLORE THE <span>WORLD.</span></h2>
+
+            <p class="small-tag">
+                YOUR NEXT DESTINATION
+            </p>
+
+            <h2>
+                EXPLORE THE <span>WORLD.</span>
+            </h2>
+
             <p class="section-subtitle">
                 Take a closer look at what's been prepared.
             </p>
+
         </div>
 
         <div class="heading-counter">
@@ -273,20 +328,24 @@
 
     <div class="build-grid">
 
-        <!-- SANTA'S WORKSHOP -->
+        <!-- BUILD 01: SANTA -->
 
         <article class="build-card build-featured reveal">
 
             <div class="build-image">
-                <img src="santas-workshop.jpg"
+
+                <img src="./santas-workshop.jpg"
                      alt="Santa's Christmas building"
                      loading="lazy">
 
                 <div class="build-image-shade"></div>
 
-                <div class="build-number">01 / FEATURED BUILD</div>
+                <div class="build-number">
+                    01 / FEATURED BUILD
+                </div>
 
                 <div class="build-open-icon">↗</div>
+
             </div>
 
             <div class="build-information">
@@ -314,20 +373,24 @@
         </article>
 
 
-        <!-- CHRISTMAS TRAIN -->
+        <!-- BUILD 02: TRAIN -->
 
         <article class="build-card reveal" id="train">
 
             <div class="build-image">
-                <img src="christmas-train.jpg"
+
+                <img src="./christmas-train.jpg"
                      alt="Minecraft Christmas Train"
                      loading="lazy">
 
                 <div class="build-image-shade"></div>
 
-                <div class="build-number">02 / INTERACTIVE</div>
+                <div class="build-number">
+                    02 / INTERACTIVE
+                </div>
 
                 <div class="build-open-icon">↗</div>
+
             </div>
 
             <div class="build-information">
@@ -355,20 +418,24 @@
         </article>
 
 
-        <!-- SMALLER BUILDINGS -->
+        <!-- BUILD 03: SMALL BUILDINGS -->
 
         <article class="build-card reveal">
 
             <div class="build-image">
-                <img src="christmas-buildings.jpg"
+
+                <img src="./christmas-buildings.jpg"
                      alt="Smaller Christmas buildings"
                      loading="lazy">
 
                 <div class="build-image-shade"></div>
 
-                <div class="build-number">03 / EXPLORE</div>
+                <div class="build-number">
+                    03 / EXPLORE
+                </div>
 
                 <div class="build-open-icon">↗</div>
+
             </div>
 
             <div class="build-information">
@@ -400,12 +467,14 @@
 </section>
 
 
-<!-- CHRISTMAS ATMOSPHERE -->
+<!-- ==========================================
+     CINEMATIC ATMOSPHERE
+========================================== -->
 
 <section class="atmosphere">
 
     <div class="atmosphere-image">
-        <img src="christmas-atmosphere.jpg"
+        <img src="./christmas-atmosphere.jpg"
              alt="Snowy Minecraft Christmas scenery"
              loading="lazy">
     </div>
@@ -414,7 +483,9 @@
 
     <div class="atmosphere-content reveal">
 
-        <p class="small-tag">A WORLD MADE FOR THE SEASON</p>
+        <p class="small-tag">
+            A WORLD MADE FOR THE SEASON
+        </p>
 
         <h2>
             WHERE EVERY<br>
@@ -436,7 +507,9 @@
 </section>
 
 
-<!-- EXPERIENCE -->
+<!-- ==========================================
+     CHRISTMAS JOURNEY
+========================================== -->
 
 <section class="experience section">
 
@@ -449,14 +522,23 @@
     <div class="section-heading reveal">
 
         <div>
-            <p class="small-tag">THERE'S MORE TO DISCOVER</p>
-            <h2>YOUR CHRISTMAS <span>JOURNEY.</span></h2>
+
+            <p class="small-tag">
+                THERE'S MORE TO DISCOVER
+            </p>
+
+            <h2>
+                YOUR CHRISTMAS <span>JOURNEY.</span>
+            </h2>
+
             <p class="section-subtitle">
                 A few things worth checking out along the way.
             </p>
+
         </div>
 
     </div>
+
 
     <div class="journey-list">
 
@@ -536,12 +618,14 @@
 </section>
 
 
-<!-- TRAIN SHOWCASE -->
+<!-- ==========================================
+     TRAIN FEATURE
+========================================== -->
 
 <section class="train-showcase">
 
     <div class="train-showcase-image">
-        <img src="train-detail.jpg"
+        <img src="./train-detail.jpg"
              alt="Detailed Christmas Train screenshot"
              loading="lazy">
     </div>
@@ -578,7 +662,9 @@
 </section>
 
 
-<!-- GALLERY -->
+<!-- ==========================================
+     SCREENSHOT GALLERY
+========================================== -->
 
 <section class="gallery section" id="gallery">
 
@@ -591,14 +677,24 @@
     <div class="section-heading reveal">
 
         <div>
-            <p class="small-tag">CAPTURED IN THE WORLD</p>
-            <h2>TAKE A <span>CLOSER LOOK.</span></h2>
+
+            <p class="small-tag">
+                CAPTURED IN THE WORLD
+            </p>
+
+            <h2>
+                TAKE A <span>CLOSER LOOK.</span>
+            </h2>
+
             <p class="section-subtitle">
                 A collection of moments from the Christmas destination.
             </p>
+
         </div>
 
-        <span class="gallery-count">SCREENSHOTS / 2026</span>
+        <span class="gallery-count">
+            SCREENSHOTS / 2026
+        </span>
 
     </div>
 
@@ -606,10 +702,10 @@
     <div class="gallery-grid">
 
         <button class="gallery-image gallery-large reveal"
-                data-lightbox="gallery-1.jpg"
+                data-lightbox="./gallery-1.jpg"
                 aria-label="View Christmas screenshot 1">
 
-            <img src="gallery-1.jpg"
+            <img src="./gallery-1.jpg"
                  alt="Christmas world screenshot 1"
                  loading="lazy">
 
@@ -621,10 +717,10 @@
 
 
         <button class="gallery-image reveal"
-                data-lightbox="gallery-2.jpg"
+                data-lightbox="./gallery-2.jpg"
                 aria-label="View Christmas screenshot 2">
 
-            <img src="gallery-2.jpg"
+            <img src="./gallery-2.jpg"
                  alt="Christmas world screenshot 2"
                  loading="lazy">
 
@@ -636,10 +732,10 @@
 
 
         <button class="gallery-image reveal"
-                data-lightbox="gallery-3.jpg"
+                data-lightbox="./gallery-3.jpg"
                 aria-label="View Christmas screenshot 3">
 
-            <img src="gallery-3.jpg"
+            <img src="./gallery-3.jpg"
                  alt="Christmas world screenshot 3"
                  loading="lazy">
 
@@ -651,10 +747,10 @@
 
 
         <button class="gallery-image reveal"
-                data-lightbox="gallery-4.jpg"
+                data-lightbox="./gallery-4.jpg"
                 aria-label="View Christmas screenshot 4">
 
-            <img src="gallery-4.jpg"
+            <img src="./gallery-4.jpg"
                  alt="Christmas world screenshot 4"
                  loading="lazy">
 
@@ -666,10 +762,10 @@
 
 
         <button class="gallery-image reveal"
-                data-lightbox="gallery-5.jpg"
+                data-lightbox="./gallery-5.jpg"
                 aria-label="View Christmas screenshot 5">
 
-            <img src="gallery-5.jpg"
+            <img src="./gallery-5.jpg"
                  alt="Christmas world screenshot 5"
                  loading="lazy">
 
@@ -682,18 +778,20 @@
     </div>
 
     <p class="gallery-footnote">
-        THE GAME 2026 &nbsp; / &nbsp; CHRISTMAS EXPERIENCE &nbsp; / &nbsp; 2026
+        THE GAME 2026 / CHRISTMAS EXPERIENCE / 2026
     </p>
 
 </section>
 
 
-<!-- FINAL SECTION -->
+<!-- ==========================================
+     CLOSING / MAIN BRANDING
+========================================== -->
 
 <section class="final-section">
 
     <div class="final-background">
-        <img src="final-christmas.jpg"
+        <img src="./final-christmas.jpg"
              alt="Minecraft snowy Christmas landscape"
              loading="lazy">
     </div>
@@ -702,9 +800,14 @@
 
     <div class="final-content reveal">
 
-        <div class="final-symbol">✦</div>
+        <!-- LARGE HORIZONTAL LOGO -->
+        <img src="./logo-long.png"
+             alt="The Game 2026"
+             class="final-logo">
 
-        <p class="small-tag">THE GAME 2026</p>
+        <p class="small-tag">
+            PRESENTS A CHRISTMAS EXPERIENCE
+        </p>
 
         <h2>
             A LITTLE WORLD.<br>
@@ -728,58 +831,77 @@
 </main>
 
 
-<!-- LIGHTBOX -->
+<!-- ==========================================
+     IMAGE LIGHTBOX
+========================================== -->
 
-<div class="lightbox" id="lightbox" aria-hidden="true">
+<div class="lightbox"
+     id="lightbox"
+     aria-hidden="true">
 
-    <button class="lightbox-close" id="lightboxClose"
+    <button class="lightbox-close"
+            id="lightboxClose"
             aria-label="Close image viewer">✕</button>
 
-    <button class="lightbox-prev" id="lightboxPrev"
+    <button class="lightbox-prev"
+            id="lightboxPrev"
             aria-label="Previous image">‹</button>
 
-    <img id="lightboxImage" src="" alt="Expanded Christmas screenshot">
+    <img id="lightboxImage"
+         src=""
+         alt="Expanded Christmas screenshot">
 
-    <button class="lightbox-next" id="lightboxNext"
+    <button class="lightbox-next"
+            id="lightboxNext"
             aria-label="Next image">›</button>
 
-    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <div class="lightbox-counter"
+         id="lightboxCounter"></div>
 
 </div>
 
 
-<!-- FOOTER -->
+<!-- ==========================================
+     FOOTER
+========================================== -->
 
 <footer class="footer">
 
     <div class="footer-main">
 
-        <a href="#home" class="brand footer-brand">
-    <img src="logo.png" alt="The Game 2026 Logo" class="brand-logo">
+        <!-- LONG LOGO -->
+        <a href="#home" class="footer-wordmark">
 
-    <span class="brand-text">
-        <strong>THE GAME <span>2026</span></strong>
-        <small>A SPECIAL EXPERIENCE</small>
-    </span>
-</a>
+            <img src="./logo-long.png"
+                 alt="The Game 2026"
+                 class="footer-logo">
+
+        </a>
 
         <p>
-            A Minecraft Christmas experience.
+            
         </p>
 
-        <a href="#home" class="footer-top-link">BACK TO TOP ↑</a>
+        <a href="#home" class="footer-top-link">
+            BACK TO TOP ↑
+        </a>
 
     </div>
 
     <div class="footer-bottom">
+
         <span>© 2026 THE GAME 2026</span>
+
         <span>MADE WITHIN THE WORLD OF MINECRAFT</span>
+
         <span>CHRISTMAS EXPERIENCE</span>
+
     </div>
 
 </footer>
 
 
+<!-- JAVASCRIPT -->
 <script src="script.js"></script>
 
 </body>
