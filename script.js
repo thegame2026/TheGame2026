@@ -428,3 +428,100 @@ console.log(
 console.log(
     "A Minecraft Christmas Experience loaded successfully."
 );
+
+
+/* ==========================================
+   THE GAME 2026 - CHRISTMAS COUNTDOWN
+========================================== */
+
+// Countdown target:
+// December 25, 2026 at midnight in the Netherlands.
+
+const christmasTarget = new Date(
+    "2026-12-19T00:14:00+01:00"
+).getTime();
+
+const countdownDays = document.getElementById("countdown-days");
+const countdownHours = document.getElementById("countdown-hours");
+const countdownMinutes = document.getElementById("countdown-minutes");
+const countdownSeconds = document.getElementById("countdown-seconds");
+
+const countdownKicker = document.getElementById("countdown-kicker");
+const countdownDate = document.getElementById("countdown-date");
+
+
+function updateChristmasCountdown() {
+
+    const now = Date.now();
+    const distance = christmasTarget - now;
+
+    // Check that countdown elements exist.
+    if (
+        !countdownDays ||
+        !countdownHours ||
+        !countdownMinutes ||
+        !countdownSeconds
+    ) {
+        return false;
+    }
+
+    // Christmas has arrived.
+    if (distance <= 0) {
+
+        countdownDays.textContent = "00";
+        countdownHours.textContent = "00";
+        countdownMinutes.textContent = "00";
+        countdownSeconds.textContent = "00";
+
+        if (countdownKicker) {
+            countdownKicker.textContent = "IT'S CHRISTMAS!";
+        }
+
+        if (countdownDate) {
+            countdownDate.textContent = "MERRY CHRISTMAS!";
+        }
+
+        return false;
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (distance / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (distance / 1000) % 60
+    );
+
+    countdownDays.textContent = String(days).padStart(2, "0");
+    countdownHours.textContent = String(hours).padStart(2, "0");
+    countdownMinutes.textContent = String(minutes).padStart(2, "0");
+    countdownSeconds.textContent = String(seconds).padStart(2, "0");
+
+    return true;
+}
+
+
+// Update immediately when the page loads.
+
+updateChristmasCountdown();
+
+
+// Update every second.
+
+const christmasCountdownInterval = setInterval(() => {
+
+    const active = updateChristmasCountdown();
+
+    if (!active) {
+        clearInterval(christmasCountdownInterval);
+    }
+
+}, 1000);

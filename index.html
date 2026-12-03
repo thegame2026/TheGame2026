@@ -29,7 +29,6 @@
 
 <body>
 
-<!-- SNOW EFFECT -->
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
 
@@ -41,11 +40,9 @@
 
     <a href="#home" class="brand">
 
-        <img
-            src="./logo-small.png"
-            alt="The Game 2026"
-            class="brand-logo"
-        >
+        <img src="./logo-small.png"
+             alt="The Game 2026"
+             class="brand-logo">
 
         <span class="brand-text">
             <strong>THE GAME <span>2026</span></strong>
@@ -98,71 +95,140 @@
     <div class="hero-overlay"></div>
     <div class="hero-vignette"></div>
 
+
     <div class="hero-content">
 
-        <div class="hero-status">
-            <span class="status-light"></span>
-            A FESTIVE SIDE EXPERIENCE
-        </div>
 
-        <div class="hero-title-wrapper">
+        <!-- LEFT SIDE: INTRODUCTION -->
 
-            <p class="hero-pretitle">
-                THE GAME 2026 PRESENTS
+        <div class="hero-main-copy">
+
+            <div class="hero-status">
+                <span class="status-light"></span>
+                A FESTIVE SIDE EXPERIENCE
+            </div>
+
+            <div class="hero-title-wrapper">
+
+                <p class="hero-pretitle">
+                    THE GAME 2026 PRESENTS
+                </p>
+
+                <h1>
+                    A VERY
+                    <span>MINECRAFT</span>
+                    CHRISTMAS<span class="title-dot">.</span>
+                </h1>
+
+            </div>
+
+            <p class="hero-description">
+                A little Christmas world filled with festive
+                builds, familiar faces and experiences waiting
+                to be discovered.
             </p>
 
-            <h1>
-                A VERY
-                <span>MINECRAFT</span>
-                CHRISTMAS<span class="title-dot">.</span>
-            </h1>
+            <div class="hero-actions">
 
-        </div>
+                <a href="#explore" class="button button-primary">
+                    <span class="button-icon">✦</span>
+                    EXPLORE THE WORLD
+                    <span class="button-arrow">→</span>
+                </a>
 
-        <p class="hero-description">
-            A little Christmas world filled with festive
-            builds, familiar faces and experiences waiting
-            to be discovered.
-        </p>
+                <a href="#about" class="button button-outline">
+                    DISCOVER MORE
+                </a>
 
-        <div class="hero-actions">
-
-            <a href="#explore" class="button button-primary">
-                <span class="button-icon">✦</span>
-                EXPLORE THE WORLD
-                <span class="button-arrow">→</span>
-            </a>
-
-            <a href="#about" class="button button-outline">
-                DISCOVER MORE
-            </a>
-
-        </div>
-
-        <div class="hero-information">
-
-            <div class="hero-info-item">
-                <span class="info-label">WORLD</span>
-                <span class="info-value">THE GAME 2026</span>
             </div>
 
-            <div class="hero-info-divider"></div>
+            <div class="hero-information">
 
-            <div class="hero-info-item">
-                <span class="info-label">THEME</span>
-                <span class="info-value">CHRISTMAS</span>
-            </div>
+                <div class="hero-info-item">
+                    <span class="info-label">WORLD</span>
+                    <span class="info-value">THE GAME 2026</span>
+                </div>
 
-            <div class="hero-info-divider"></div>
+                <div class="hero-info-divider"></div>
 
-            <div class="hero-info-item">
-                <span class="info-label">EXPERIENCE</span>
-                <span class="info-value">BUILD · EXPLORE · PLAY</span>
+                <div class="hero-info-item">
+                    <span class="info-label">THEME</span>
+                    <span class="info-value">CHRISTMAS</span>
+                </div>
+
+                <div class="hero-info-divider"></div>
+
+                <div class="hero-info-item">
+                    <span class="info-label">EXPERIENCE</span>
+                    <span class="info-value">BUILD · EXPLORE · PLAY</span>
+                </div>
+
             </div>
 
         </div>
+
+
+        <!-- RIGHT SIDE: LOGO + COUNTDOWN -->
+
+        <aside class="hero-countdown-panel">
+
+            <img src="./logo-long.png"
+                 alt="The Game 2026"
+                 class="hero-countdown-logo">
+
+            <div class="countdown-heading">
+
+                <p class="countdown-kicker" id="countdown-kicker">
+                    SOMETHING SPECIAL IS COMING
+                </p>
+
+                <h2>COUNTDOWN TO LAUNCH</h2>
+
+            </div>
+
+
+            <!-- COUNTDOWN TIMER -->
+
+            <div class="countdown-grid"
+                 role="timer"
+                 aria-label="Time remaining until Christmas">
+
+                <div class="countdown-unit">
+                    <strong id="countdown-days">--</strong>
+                    <span>DAYS</span>
+                </div>
+
+                <div class="countdown-unit">
+                    <strong id="countdown-hours">--</strong>
+                    <span>HOURS</span>
+                </div>
+
+                <div class="countdown-unit">
+                    <strong id="countdown-minutes">--</strong>
+                    <span>MINUTES</span>
+                </div>
+
+                <div class="countdown-unit">
+                    <strong id="countdown-seconds">--</strong>
+                    <span>SECONDS</span>
+                </div>
+
+            </div>
+
+            <div class="countdown-divider"></div>
+
+            <p class="countdown-date" id="countdown-date">
+                19 DECEMBER 2026 · 14:00 CET
+            </p>
+
+            <p class="countdown-footer">
+                A LITTLE CHRISTMAS MAGIC IS ON ITS WAY.
+            </p>
+
+        </aside>
 
     </div>
+
 
     <div class="hero-side-text">
         CHRISTMAS / 2026
@@ -263,8 +329,6 @@
         </div>
 
     </div>
-
-    <!-- WIDE WORLD SCREENSHOT -->
 
     <div class="about-showcase reveal">
 
@@ -661,8 +725,6 @@
         </div>
 
 
-        <!-- NEW: ICE RINK ACTIVITY -->
-
         <a href="#ice-rink" class="journey-item reveal">
 
             <div class="journey-number">05</div>
@@ -730,7 +792,7 @@
 
 
 <!-- ==========================================
-     NEW: CHRISTMAS ICE RINK FEATURE
+     CHRISTMAS ICE RINK FEATURE
 ========================================== -->
 
 <section class="train-showcase" id="ice-rink">
@@ -912,8 +974,6 @@
 
     <div class="final-content reveal">
 
-        <!-- LONG HORIZONTAL LOGO -->
-
         <img src="./logo-long.png"
              alt="The Game 2026"
              class="final-logo">
@@ -990,9 +1050,7 @@
 
         </a>
 
-        <p>
-            A Minecraft Christmas experience.
-        </p>
+        <p>A Minecraft Christmas experience.</p>
 
         <a href="#home" class="footer-top-link">
             BACK TO TOP ↑
@@ -1013,8 +1071,9 @@
 </footer>
 
 
-<!-- JAVASCRIPT -->
+<!-- EXISTING JAVASCRIPT -->
 <script src="script.js"></script>
+
 
 </body>
 </html>
