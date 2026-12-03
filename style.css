@@ -2047,3 +2047,25 @@ body::before {
     }
 
 }
+
+/* CUSTOM THE GAME 2026 LOGO */
+
+.brand-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.brand:hover .brand-logo {
+    transform: scale(1.08);
+}
+
+/* Footer logo */
+
+.footer-brand .brand-logo {
+    width: 52px;
+    height: 52px;
+}
