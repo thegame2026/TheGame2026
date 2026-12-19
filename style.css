@@ -1,0 +1,20 @@
+.beyond-logo {
+    display: block;
+    width: min(570px, 82vw);
+    max-height: 210px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+
+    filter: drop-shadow(0 0 30px rgba(166,92,255,.25));
+
+    animation:
+        appear 1.2s .5s both,
+        logoGlow 5s 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+    to {
+        filter: drop-shadow(0 0 45px rgba(89,232,239,.3));
+    }
+}
