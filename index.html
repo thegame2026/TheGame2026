@@ -1,1079 +1,761 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070914">
 
-    <title>A Minecraft Christmas | The Game 2026</title>
+<title>THE GAME: BEYOND | Coming Soon</title>
 
-    <meta name="description"
-          content="Discover a festive Minecraft Christmas experience by The Game 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <meta name="theme-color" content="#080e17">
+<style>
+:root {
+    --bg: #070914;
+    --violet: #a65cff;
+    --magenta: #ed69ef;
+    --blue: #526dff;
+    --cyan: #59e8ef;
+    --white: #f1f3ff;
+    --muted: #a3abc5;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Oxanium', sans-serif;
+    --body: 'Rajdhani', sans-serif;
+}
 
-    <!-- BROWSER TAB LOGO -->
-    <link rel="icon" type="image/png" href="./logo-small.png">
-    <link rel="apple-touch-icon" href="./logo-small.png">
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+body {
+    position: relative;
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--body);
+}
 
-    <!-- STYLESHEET -->
-    <link rel="stylesheet" href="style.css">
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            #19143b 0%,
+            #10102b 27%,
+            #090b1c 58%,
+            #070914 100%);
+}
+
+.ambient {
+    position: absolute;
+    inset: -20%;
+    background:
+        radial-gradient(ellipse at 50% 46%,
+            rgba(120,65,255,.22),
+            transparent 40%),
+        radial-gradient(ellipse at 25% 80%,
+            rgba(50,205,190,.09),
+            transparent 35%);
+    animation: ambient 12s ease-in-out infinite alternate;
+}
+
+@keyframes ambient {
+    to { transform: scale(1.2) rotate(5deg); }
+}
+
+/* GRID */
+
+.grid {
+    position: fixed;
+    inset: 0;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(171,184,225,.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(171,184,225,.1) 1px, transparent 1px);
+    background-size: 55px 55px;
+
+    mask-image: radial-gradient(ellipse, black, transparent 85%);
+}
+
+/* TRAVEL PARTICLES */
+
+#warp {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =================================
+   DIMENSIONAL GATEWAY
+================================= */
+
+.gateway {
+    position: absolute;
+    z-index: 2;
+
+    width: min(660px, 85vw);
+    aspect-ratio: 1;
+
+    left: 50%;
+    top: 43%;
+
+    transform: translate(-50%, -50%);
+
+    display: grid;
+    place-items: center;
+
+    animation: gatewayFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes gatewayFloat {
+    to { translate: 0 -12px; }
+}
+
+.gateway-glow {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+        rgba(115,63,255,.19),
+        rgba(74,74,215,.12) 38%,
+        transparent 70%);
+
+    filter: blur(28px);
+    animation: glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    to { transform: scale(1.19); opacity: .65; }
+}
+
+.gateway-core {
+    position: absolute;
+    inset: 28%;
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+        #060817 0%,
+        #111035 48%,
+        rgba(113,54,211,.48) 72%,
+        transparent 100%);
+
+    box-shadow:
+        0 0 90px rgba(89,80,255,.23),
+        inset 0 0 60px rgba(166,92,255,.25);
+}
+
+/* ROTATING RINGS */
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(89,232,239,.48);
+
+    box-shadow:
+        0 0 25px rgba(89,232,239,.12),
+        inset 0 0 25px rgba(89,232,239,.08);
+}
+
+.ring-one {
+    inset: 10%;
+    transform: scaleY(.43) rotate(30deg);
+    animation: rotate 19s linear infinite;
+}
+
+.ring-two {
+    inset: 1%;
+    border-color: rgba(166,92,255,.63);
+    transform: scaleY(.61) rotate(-35deg);
+    animation: rotate 29s linear infinite reverse;
+}
+
+.ring-three {
+    inset: 18%;
+    border-style: dashed;
+    border-color: rgba(89,232,239,.35);
+    transform: scaleY(.75) rotate(65deg);
+    animation: rotate 37s linear infinite;
+}
+
+.ring-four {
+    inset: 24%;
+    border-color: rgba(237,105,239,.55);
+    transform: scaleY(.35) rotate(-25deg);
+    animation: rotate 24s linear infinite reverse;
+}
+
+@keyframes rotate {
+    to { rotate: 360deg; }
+}
+
+/* PORTAL CORE */
+
+.portal {
+    position: absolute;
+    width: 23%;
+    height: 37%;
+
+    clip-path: polygon(
+        50% 0,
+        100% 28%,
+        72% 100%,
+        28% 100%,
+        0 28%
+    );
+
+    background: linear-gradient(
+        120deg,
+        #f4ffff,
+        #b17aff 28%,
+        #7055ff 54%,
+        #51dfed 88%,
+        #ffffff
+    );
+
+    filter:
+        drop-shadow(0 0 18px #aa70ff)
+        drop-shadow(0 0 45px #6b65ff)
+        drop-shadow(0 0 90px #59e8ef);
+
+    animation: portalPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes portalPulse {
+    to {
+        transform: scale(1.12);
+        filter:
+            drop-shadow(0 0 30px #c38dff)
+            drop-shadow(0 0 70px #7865ff)
+            drop-shadow(0 0 110px #59e8ef);
+    }
+}
+
+.portal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        65deg,
+        transparent 30%,
+        rgba(255,255,255,.85),
+        transparent 70%
+    );
+    animation: shine 3.5s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%, 35% { transform: translateX(-120%); opacity: 0; }
+    65% { opacity: 1; }
+    100% { transform: translateX(120%); opacity: 0; }
+}
+
+/* ENERGY RAYS */
+
+.ray {
+    position: absolute;
+    height: 1px;
+    left: -70%;
+    right: -70%;
+    top: 50%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(166,92,255,.12),
+        rgba(89,232,239,.7),
+        rgba(166,92,255,.12),
+        transparent
+    );
+
+    box-shadow: 0 0 22px rgba(89,232,239,.45);
+    opacity: .6;
+}
+
+.ray-two {
+    transform: rotate(45deg);
+    opacity: .35;
+}
+
+.ray-three {
+    transform: rotate(-45deg);
+    opacity: .35;
+}
+
+/* =================================
+   CENTRAL CONTENT
+================================= */
+
+.content {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 25px;
+
+    transform: translateY(28px);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 21px;
+
+    color: #b6bbdf;
+    font: 8px var(--mono);
+    letter-spacing: .24em;
+
+    animation: appear 1s .2s both;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+    content: "";
+    width: 27px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan));
+}
+
+.eyebrow::after {
+    transform: rotate(180deg);
+}
+
+h1 {
+    font: 800 clamp(68px, 11vw, 142px)/.95 var(--display);
+    letter-spacing: -.075em;
+    text-transform: uppercase;
+}
+
+.title-small {
+    display: block;
+    font-size: .29em;
+    letter-spacing: .3em;
+    color: #e5e9ff;
+    margin-bottom: 8px;
+
+    animation: appear 1.1s .35s both;
+}
+
+.title-main {
+    display: block;
+
+    background: linear-gradient(
+        100deg,
+        #a65cff 0%,
+        #e6d5ff 34%,
+        #ffffff 53%,
+        #59e8ef 82%,
+        #a65cff 100%
+    );
+
+    background-size: 200% auto;
+
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    filter: drop-shadow(0 0 32px rgba(166,92,255,.27));
+
+    animation:
+        appear 1.2s .5s both,
+        shimmer 8s 2s linear infinite;
+}
+
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+.coming {
+    margin-top: 21px;
+
+    color: white;
+    font: 600 clamp(13px, 1.5vw, 18px) var(--display);
+    letter-spacing: .42em;
+
+    text-shadow: 0 0 25px rgba(166,92,255,.65);
+
+    animation: appear 1.2s .8s both;
+}
+
+/* =================================
+   LOADING INTERFACE
+================================= */
+
+.loading {
+    width: min(340px, 85vw);
+    margin-top: 52px;
+
+    animation: appear 1.2s 1s both;
+}
+
+.loading-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    color: #cbd1ec;
+    font: 8px var(--mono);
+    letter-spacing: .15em;
+}
+
+.loading-heading i {
+    width: 5px;
+    height: 5px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--cyan);
+    animation: blink 1.4s infinite;
+}
+
+.loader {
+    position: relative;
+    margin-top: 14px;
+
+    width: 100%;
+    height: 3px;
+
+    overflow: hidden;
+    background: rgba(172,184,225,.16);
+    border: none;
+
+    box-shadow: 0 0 17px rgba(89,232,239,.08);
+}
+
+.loader::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 35%;
+
+    left: -35%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--violet),
+        #e5d6ff,
+        var(--cyan),
+        transparent
+    );
+
+    box-shadow: 0 0 15px var(--cyan);
+
+    animation: loading 2.8s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+
+@keyframes loading {
+    0% { left: -35%; }
+    100% { left: 100%; }
+}
+
+.loading-status {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 11px;
+
+    color: rgba(163,171,197,.55);
+    font: 7px var(--mono);
+    letter-spacing: .1em;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    position: absolute;
+    z-index: 10;
+    bottom: 0;
+    left: 5%;
+    right: 5%;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-top: 1px solid rgba(171,184,225,.12);
+
+    color: rgba(163,171,197,.4);
+    font: 7px var(--mono);
+    letter-spacing: .16em;
+
+    animation: appear 1.2s 1.3s both;
+}
+
+.footer span {
+    color: var(--violet);
+    padding: 0 9px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(19px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes blink {
+    50% { opacity: .25; }
+}
+
+/* FILM VIGNETTE */
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 25%,
+        rgba(4,5,14,.18) 68%,
+        rgba(4,5,14,.75) 100%
+    );
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .gateway {
+        width: 115vw;
+        top: 42%;
+    }
+
+    .content {
+        transform: translateY(15px);
+    }
+
+    h1 {
+        font-size: 17vw;
+    }
+
+    .title-small {
+        font-size: .28em;
+    }
+
+    .coming {
+        margin-top: 20px;
+        font-size: 12px;
+        letter-spacing: .34em;
+    }
+
+    .loading {
+        margin-top: 39px;
+        width: min(290px, 83vw);
+    }
+
+    .eyebrow {
+        font-size: 7px;
+        letter-spacing: .13em;
+    }
+
+    .footer {
+        font-size: 6px;
+        letter-spacing: .11em;
+    }
+}
+
+@media(max-height: 570px) {
+    .content {
+        transform: scale(.8);
+    }
+
+    .gateway {
+        width: 85vh;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<div class="background">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+</div>
 
+<div class="grid"></div>
 
-<!-- ==========================================
-     NAVIGATION
-========================================== -->
+<!-- DIMENSIONAL GATEWAY -->
 
-<nav class="navbar" id="navbar">
+<div class="gateway">
 
-    <a href="#home" class="brand">
+    <div class="gateway-glow"></div>
+    <div class="gateway-core"></div>
 
-        <img src="./logo-small.png"
-             alt="The Game 2026"
-             class="brand-logo">
+    <div class="ring ring-one"></div>
+    <div class="ring ring-two"></div>
+    <div class="ring ring-three"></div>
+    <div class="ring ring-four"></div>
 
-        <span class="brand-text">
-            <strong>THE GAME <span>2026</span></strong>
-            <small>A SPECIAL EXPERIENCE</small>
-        </span>
+    <div class="ray"></div>
+    <div class="ray ray-two"></div>
+    <div class="ray ray-three"></div>
 
-    </a>
-
-    <div class="nav-links" id="navLinks">
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#explore">EXPLORE</a>
-        <a href="#train">THE TRAIN</a>
-        <a href="#ice-rink">ICE RINK</a>
-        <a href="#gallery">GALLERY</a>
-    </div>
-
-    <a href="#explore" class="nav-button">
-        ENTER THE WORLD <span>↗</span>
-    </a>
-
-    <button class="menu-toggle"
-            id="menuToggle"
-            aria-label="Open menu"
-            aria-expanded="false">
-
-        <span></span>
-        <span></span>
-        <span></span>
-
-    </button>
-
-</nav>
-
-
-<main>
-
-
-<!-- ==========================================
-     HERO SECTION
-========================================== -->
-
-<header class="hero" id="home">
-
-    <div class="hero-background">
-        <img src="./hero-village.jpg"
-             alt="Minecraft Christmas destination">
-    </div>
-
-    <div class="hero-overlay"></div>
-    <div class="hero-vignette"></div>
-
-
-    <div class="hero-content">
-
-
-        <!-- LEFT SIDE: INTRODUCTION -->
-
-        <div class="hero-main-copy">
-
-            <div class="hero-status">
-                <span class="status-light"></span>
-                A FESTIVE SIDE EXPERIENCE
-            </div>
-
-            <div class="hero-title-wrapper">
-
-                <p class="hero-pretitle">
-                    THE GAME 2026 PRESENTS
-                </p>
-
-                <h1>
-                    A VERY
-                    <span>MINECRAFT</span>
-                    CHRISTMAS<span class="title-dot">.</span>
-                </h1>
-
-            </div>
-
-            <p class="hero-description">
-                A little Christmas world filled with festive
-                builds, familiar faces and experiences waiting
-                to be discovered.
-            </p>
-
-            <div class="hero-actions">
-
-                <a href="#explore" class="button button-primary">
-                    <span class="button-icon">✦</span>
-                    EXPLORE THE WORLD
-                    <span class="button-arrow">→</span>
-                </a>
-
-                <a href="#about" class="button button-outline">
-                    DISCOVER MORE
-                </a>
-
-            </div>
-
-            <div class="hero-information">
-
-                <div class="hero-info-item">
-                    <span class="info-label">WORLD</span>
-                    <span class="info-value">THE GAME 2026</span>
-                </div>
-
-                <div class="hero-info-divider"></div>
-
-                <div class="hero-info-item">
-                    <span class="info-label">THEME</span>
-                    <span class="info-value">CHRISTMAS</span>
-                </div>
-
-                <div class="hero-info-divider"></div>
-
-                <div class="hero-info-item">
-                    <span class="info-label">EXPERIENCE</span>
-                    <span class="info-value">BUILD · EXPLORE · PLAY</span>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- RIGHT SIDE: LOGO + COUNTDOWN -->
-
-        <aside class="hero-countdown-panel">
-
-            <img src="./logo-long.png"
-                 alt="The Game 2026"
-                 class="hero-countdown-logo">
-
-            <div class="countdown-heading">
-
-                <p class="countdown-kicker" id="countdown-kicker">
-                    SOMETHING SPECIAL IS COMING
-                </p>
-
-                <h2>COUNTDOWN TO LAUNCH</h2>
-
-            </div>
-
-
-            <!-- COUNTDOWN TIMER -->
-
-            <div class="countdown-grid"
-                 role="timer"
-                 aria-label="Time remaining until Christmas">
-
-                <div class="countdown-unit">
-                    <strong id="countdown-days">--</strong>
-                    <span>DAYS</span>
-                </div>
-
-                <div class="countdown-unit">
-                    <strong id="countdown-hours">--</strong>
-                    <span>HOURS</span>
-                </div>
-
-                <div class="countdown-unit">
-                    <strong id="countdown-minutes">--</strong>
-                    <span>MINUTES</span>
-                </div>
-
-                <div class="countdown-unit">
-                    <strong id="countdown-seconds">--</strong>
-                    <span>SECONDS</span>
-                </div>
-
-            </div>
-
-            <div class="countdown-divider"></div>
-
-            <p class="countdown-date" id="countdown-date">
-                19 DECEMBER 2026 · 14:00 CET
-            </p>
-
-            <p class="countdown-footer">
-                A LITTLE CHRISTMAS MAGIC IS ON ITS WAY.
-            </p>
-
-        </aside>
-
-    </div>
-
-
-    <div class="hero-side-text">
-        CHRISTMAS / 2026
-    </div>
-
-    <a href="#about" class="scroll-indicator">
-        <span class="scroll-line"></span>
-        SCROLL TO EXPLORE
-    </a>
-
-    <div class="hero-corner">
-        <span>WORLD_2026</span>
-        <span>✦</span>
-    </div>
-
-</header>
-
-
-<!-- ==========================================
-     DECORATIVE STRIP
-========================================== -->
-
-<div class="block-strip">
-
-    <span>✦</span>
-    <p>MADE FOR THE CHRISTMAS SEASON</p>
-
-    <span class="strip-divider">/</span>
-
-    <p>THE GAME 2026</p>
-
-    <span>✦</span>
-    <p>EXPLORE SOMETHING FESTIVE</p>
+    <div class="portal"></div>
 
 </div>
 
+<canvas id="warp"></canvas>
 
-<!-- ==========================================
-     ABOUT SECTION
-========================================== -->
+<div class="vignette"></div>
 
-<section class="about section" id="about">
+<!-- CENTRAL CONTENT -->
 
-    <div class="section-topline">
-        <span>01</span>
-        <p>THE EXPERIENCE</p>
-        <div></div>
+<main class="content">
+
+    <div class="eyebrow">
+        THE NEXT CHAPTER
     </div>
 
-    <div class="about-layout">
+    <h1>
+        <span class="title-small">THE GAME:</span>
+        <span class="title-main">BEYOND</span>
+    </h1>
 
-        <div class="about-heading reveal">
+    <div class="coming">
+        COMING SOON
+    </div>
 
-            <p class="small-tag">
-                A LITTLE SOMETHING SPECIAL
-            </p>
+    <div class="loading">
 
-            <h2>
-                CHRISTMAS,<br>
-                <span>BLOCK BY BLOCK.</span>
-            </h2>
-
-            <div class="heading-decoration">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
+        <div class="loading-heading">
+            <i></i>
+            TRAVELLING TO A NEW REALITY
         </div>
 
-        <div class="about-description reveal">
+        <div class="loader"></div>
 
-            <p class="lead">
-                Not every Christmas needs a huge event.
-                Sometimes, it's about creating a place
-                worth visiting.
-            </p>
-
-            <p>
-                The Game 2026 brings a festive Minecraft
-                experience to life through a collection
-                of Christmas builds, decorated interiors
-                and interactive experiences.
-            </p>
-
-            <p>
-                Visit Santa's place, take a look at his
-                sleigh, explore the smaller buildings,
-                try out the Christmas Train minigame
-                or spend some time at the Ice Rink.
-            </p>
-
-            <a href="#explore" class="inline-link">
-                DISCOVER WHAT'S WAITING
-                <span>→</span>
-            </a>
-
+        <div class="loading-status">
+            <span>REALITY TRANSFER</span>
+            <span>IN PROGRESS</span>
         </div>
 
     </div>
-
-    <div class="about-showcase reveal">
-
-        <div class="showcase-image">
-            <img src="./christmas-overview.jpg"
-                 alt="Overview of the Minecraft Christmas world"
-                 loading="lazy">
-        </div>
-
-        <div class="showcase-overlay"></div>
-
-        <div class="showcase-caption">
-            <span>THE CHRISTMAS EXPERIENCE</span>
-            <p>ONE WORLD. MANY LITTLE DETAILS.</p>
-        </div>
-
-        <div class="showcase-coordinate">
-            TG26 / CHRISTMAS
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     EXPLORE THE BUILDS
-========================================== -->
-
-<section class="explore section" id="explore">
-
-    <div class="section-topline">
-        <span>02</span>
-        <p>DISCOVER THE BUILDS</p>
-        <div></div>
-    </div>
-
-    <div class="section-heading reveal">
-
-        <div>
-
-            <p class="small-tag">
-                YOUR NEXT DESTINATION
-            </p>
-
-            <h2>
-                EXPLORE THE <span>WORLD.</span>
-            </h2>
-
-            <p class="section-subtitle">
-                Take a closer look at what's been prepared.
-            </p>
-
-        </div>
-
-        <div class="heading-counter">
-            <strong>04</strong>
-            <span>FEATURED<br>EXPERIENCES</span>
-        </div>
-
-    </div>
-
-
-    <div class="build-grid">
-
-        <!-- BUILD 01: SANTA -->
-
-        <article class="build-card build-featured reveal">
-
-            <div class="build-image">
-
-                <img src="./santas-workshop.jpg"
-                     alt="Santa's Christmas building"
-                     loading="lazy">
-
-                <div class="build-image-shade"></div>
-
-                <div class="build-number">
-                    01 / FEATURED BUILD
-                </div>
-
-                <div class="build-open-icon">↗</div>
-
-            </div>
-
-            <div class="build-information">
-
-                <div class="build-category">
-                    <span class="category-dot red"></span>
-                    SANTA'S DESTINATION
-                </div>
-
-                <h3>SANTA'S WORKSHOP</h3>
-
-                <p>
-                    Step into Santa's festive headquarters.
-                    Explore Santa's place, discover the sleigh
-                    and take a look inside the storage room.
-                </p>
-
-                <div class="build-bottom">
-                    <span>THE MAIN CHRISTMAS BUILD</span>
-                    <span>01</span>
-                </div>
-
-            </div>
-
-        </article>
-
-
-        <!-- BUILD 02: TRAIN -->
-
-        <article class="build-card reveal" id="train">
-
-            <div class="build-image">
-
-                <img src="./christmas-train.jpg"
-                     alt="Minecraft Christmas Train"
-                     loading="lazy">
-
-                <div class="build-image-shade"></div>
-
-                <div class="build-number">
-                    02 / INTERACTIVE
-                </div>
-
-                <div class="build-open-icon">↗</div>
-
-            </div>
-
-            <div class="build-information">
-
-                <div class="build-category">
-                    <span class="category-dot gold"></span>
-                    REDSTONE EXPERIENCE
-                </div>
-
-                <h3>THE CHRISTMAS TRAIN</h3>
-
-                <p>
-                    All aboard. Discover the Christmas Train
-                    and try out the interactive redstone
-                    minigame built around it.
-                </p>
-
-                <div class="build-bottom">
-                    <span>PLAY THE MINIGAME</span>
-                    <span>02</span>
-                </div>
-
-            </div>
-
-        </article>
-
-
-        <!-- BUILD 03: SMALL BUILDINGS -->
-
-        <article class="build-card reveal">
-
-            <div class="build-image">
-
-                <img src="./christmas-buildings.jpg"
-                     alt="Smaller Christmas buildings"
-                     loading="lazy">
-
-                <div class="build-image-shade"></div>
-
-                <div class="build-number">
-                    03 / EXPLORE
-                </div>
-
-                <div class="build-open-icon">↗</div>
-
-            </div>
-
-            <div class="build-information">
-
-                <div class="build-category">
-                    <span class="category-dot green"></span>
-                    FESTIVE BUILDINGS
-                </div>
-
-                <h3>THE LITTLE DETAILS</h3>
-
-                <p>
-                    Explore the smaller decorated buildings.
-                    Each has its own interior and little
-                    details to discover.
-                </p>
-
-                <div class="build-bottom">
-                    <span>LOOK INSIDE</span>
-                    <span>03</span>
-                </div>
-
-            </div>
-
-        </article>
-
-
-        <!-- BUILD 04: ICE RINK -->
-
-        <article class="build-card build-featured reveal">
-
-            <div class="build-image">
-
-                <img src="./ice-rink.jpg"
-                     alt="The Christmas Ice Rink"
-                     loading="lazy">
-
-                <div class="build-image-shade"></div>
-
-                <div class="build-number">
-                    04 / WINTER EXPERIENCE
-                </div>
-
-                <div class="build-open-icon">↗</div>
-
-            </div>
-
-            <div class="build-information">
-
-                <div class="build-category">
-                    <span class="category-dot gold"></span>
-                    WINTER ACTIVITIES
-                </div>
-
-                <h3>THE ICE RINK</h3>
-
-                <p>
-                    Step onto the ice and enjoy a little
-                    winter magic. Skate around, challenge
-                    your friends and spend some time together.
-                </p>
-
-                <div class="build-bottom">
-                    <span>MEET ON THE ICE</span>
-                    <span>04</span>
-                </div>
-
-            </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     CINEMATIC ATMOSPHERE
-========================================== -->
-
-<section class="atmosphere">
-
-    <div class="atmosphere-image">
-        <img src="./christmas-atmosphere.jpg"
-             alt="Snowy Minecraft Christmas scenery"
-             loading="lazy">
-    </div>
-
-    <div class="atmosphere-overlay"></div>
-
-    <div class="atmosphere-content reveal">
-
-        <p class="small-tag">
-            A WORLD MADE FOR THE SEASON
-        </p>
-
-        <h2>
-            WHERE EVERY<br>
-            <span>BLOCK FEELS LIKE CHRISTMAS.</span>
-        </h2>
-
-        <p>
-            Take a moment, look around and enjoy
-            the little things that make this world special.
-        </p>
-
-        <a href="#gallery" class="button button-primary">
-            VIEW THE SCREENSHOTS
-            <span class="button-arrow">→</span>
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     CHRISTMAS JOURNEY
-========================================== -->
-
-<section class="experience section">
-
-    <div class="section-topline">
-        <span>03</span>
-        <p>MAKE YOUR VISIT COUNT</p>
-        <div></div>
-    </div>
-
-    <div class="section-heading reveal">
-
-        <div>
-
-            <p class="small-tag">
-                THERE'S MORE TO DISCOVER
-            </p>
-
-            <h2>
-                YOUR CHRISTMAS <span>JOURNEY.</span>
-            </h2>
-
-            <p class="section-subtitle">
-                A few things worth checking out along the way.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div class="journey-list">
-
-        <div class="journey-item reveal">
-
-            <div class="journey-number">01</div>
-            <div class="journey-icon">✦</div>
-
-            <div class="journey-text">
-                <h3>VISIT SANTA</h3>
-                <p>
-                    Step inside Santa's place and explore
-                    his festive surroundings.
-                </p>
-            </div>
-
-            <span class="journey-arrow">↗</span>
-
-        </div>
-
-
-        <div class="journey-item reveal">
-
-            <div class="journey-number">02</div>
-            <div class="journey-icon">◆</div>
-
-            <div class="journey-text">
-                <h3>DISCOVER THE SLEIGH</h3>
-                <p>
-                    Take a closer look at the sleigh
-                    featured alongside Santa's building.
-                </p>
-            </div>
-
-            <span class="journey-arrow">↗</span>
-
-        </div>
-
-
-        <div class="journey-item reveal">
-
-            <div class="journey-number">03</div>
-            <div class="journey-icon">▣</div>
-
-            <div class="journey-text">
-                <h3>ALL ABOARD</h3>
-                <p>
-                    Try the Christmas Train's
-                    interactive redstone minigame.
-                </p>
-            </div>
-
-            <span class="journey-arrow">↗</span>
-
-        </div>
-
-
-        <div class="journey-item reveal">
-
-            <div class="journey-number">04</div>
-            <div class="journey-icon">❄</div>
-
-            <div class="journey-text">
-                <h3>EXPLORE THE INTERIORS</h3>
-                <p>
-                    Don't just look at the buildings
-                    from outside. Step inside and explore.
-                </p>
-            </div>
-
-            <span class="journey-arrow">↗</span>
-
-        </div>
-
-
-        <a href="#ice-rink" class="journey-item reveal">
-
-            <div class="journey-number">05</div>
-            <div class="journey-icon">❄</div>
-
-            <div class="journey-text">
-                <h3>VISIT THE ICE RINK</h3>
-                <p>
-                    Put on your skates, enjoy the ice
-                    and challenge your friends to a race.
-                </p>
-            </div>
-
-            <span class="journey-arrow">↗</span>
-
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- ==========================================
-     CHRISTMAS TRAIN FEATURE
-========================================== -->
-
-<section class="train-showcase">
-
-    <div class="train-showcase-image">
-        <img src="./train-detail.jpg"
-             alt="Detailed Christmas Train screenshot"
-             loading="lazy">
-    </div>
-
-    <div class="train-showcase-shade"></div>
-
-    <div class="train-showcase-content reveal">
-
-        <div class="train-label">
-            <span></span>
-            REDSTONE MINIGAME
-        </div>
-
-        <h2>
-            ALL ABOARD.<br>
-            <span>CHRISTMAS IS WAITING.</span>
-        </h2>
-
-        <p>
-            A festive train, an interactive experience
-            and a little bit of redstone magic.
-            This one is more than just a decoration.
-        </p>
-
-        <a href="#explore" class="button button-primary">
-            BACK TO THE BUILDS
-            <span class="button-arrow">→</span>
-        </a>
-
-    </div>
-
-    <div class="train-watermark">TG26</div>
-
-</section>
-
-
-<!-- ==========================================
-     CHRISTMAS ICE RINK FEATURE
-========================================== -->
-
-<section class="train-showcase" id="ice-rink">
-
-    <div class="train-showcase-image">
-        <img src="./ice-rink-feature.jpg"
-             alt="The Christmas Ice Rink"
-             loading="lazy">
-    </div>
-
-    <div class="train-showcase-shade"></div>
-
-    <div class="train-showcase-content reveal">
-
-        <div class="train-label">
-            <span></span>
-            WINTER EXPERIENCE
-        </div>
-
-        <h2>
-            STEP ONTO<br>
-            <span>THE ICE.</span>
-        </h2>
-
-        <p>
-            Take a break from exploring and enjoy some time
-            at our Christmas Ice Rink. Skate around, spend
-            time with friends and experience another part
-            of the Christmas Gathering Place.
-        </p>
-
-        <a href="#explore" class="button button-primary">
-            EXPLORE THE DESTINATION
-            <span class="button-arrow">→</span>
-        </a>
-
-    </div>
-
-    <div class="train-watermark">ICE</div>
-
-</section>
-
-
-<!-- ==========================================
-     SCREENSHOT GALLERY
-========================================== -->
-
-<section class="gallery section" id="gallery">
-
-    <div class="section-topline">
-        <span>04</span>
-        <p>WORLD SCREENSHOTS</p>
-        <div></div>
-    </div>
-
-    <div class="section-heading reveal">
-
-        <div>
-
-            <p class="small-tag">
-                CAPTURED IN THE WORLD
-            </p>
-
-            <h2>
-                TAKE A <span>CLOSER LOOK.</span>
-            </h2>
-
-            <p class="section-subtitle">
-                A collection of moments from the Christmas destination.
-            </p>
-
-        </div>
-
-        <span class="gallery-count">
-            SCREENSHOTS / 2026
-        </span>
-
-    </div>
-
-
-    <div class="gallery-grid">
-
-        <button class="gallery-image gallery-large reveal"
-                data-lightbox="./gallery-1.jpg"
-                aria-label="View Christmas screenshot 1">
-
-            <img src="./gallery-1.jpg"
-                 alt="Christmas world screenshot 1"
-                 loading="lazy">
-
-            <span class="gallery-overlay">
-                <span>VIEW IMAGE ↗</span>
-            </span>
-
-        </button>
-
-
-        <button class="gallery-image reveal"
-                data-lightbox="./gallery-2.jpg"
-                aria-label="View Christmas screenshot 2">
-
-            <img src="./gallery-2.jpg"
-                 alt="Christmas world screenshot 2"
-                 loading="lazy">
-
-            <span class="gallery-overlay">
-                <span>VIEW IMAGE ↗</span>
-            </span>
-
-        </button>
-
-
-        <button class="gallery-image reveal"
-                data-lightbox="./gallery-3.jpg"
-                aria-label="View Christmas screenshot 3">
-
-            <img src="./gallery-3.jpg"
-                 alt="Christmas world screenshot 3"
-                 loading="lazy">
-
-            <span class="gallery-overlay">
-                <span>VIEW IMAGE ↗</span>
-            </span>
-
-        </button>
-
-
-        <button class="gallery-image reveal"
-                data-lightbox="./gallery-4.jpg"
-                aria-label="View Christmas screenshot 4">
-
-            <img src="./gallery-4.jpg"
-                 alt="Christmas world screenshot 4"
-                 loading="lazy">
-
-            <span class="gallery-overlay">
-                <span>VIEW IMAGE ↗</span>
-            </span>
-
-        </button>
-
-
-        <button class="gallery-image reveal"
-                data-lightbox="./gallery-5.jpg"
-                aria-label="View Christmas screenshot 5">
-
-            <img src="./gallery-5.jpg"
-                 alt="Christmas world screenshot 5"
-                 loading="lazy">
-
-            <span class="gallery-overlay">
-                <span>VIEW IMAGE ↗</span>
-            </span>
-
-        </button>
-
-    </div>
-
-    <p class="gallery-footnote">
-        THE GAME 2026 / CHRISTMAS EXPERIENCE / 2026
-    </p>
-
-</section>
-
-
-<!-- ==========================================
-     CLOSING / MAIN BRANDING
-========================================== -->
-
-<section class="final-section">
-
-    <div class="final-background">
-        <img src="./final-christmas.jpg"
-             alt="Minecraft snowy Christmas landscape"
-             loading="lazy">
-    </div>
-
-    <div class="final-overlay"></div>
-
-    <div class="final-content reveal">
-
-        <img src="./logo-long.png"
-             alt="The Game 2026"
-             class="final-logo">
-
-        <p class="small-tag">
-            PRESENTS A CHRISTMAS EXPERIENCE
-        </p>
-
-        <h2>
-            A LITTLE WORLD.<br>
-            <span>A LOT OF CHRISTMAS.</span>
-        </h2>
-
-        <p>
-            Thanks for being part of another
-            little experience at The Game 2026.
-        </p>
-
-        <a href="#home" class="button button-primary">
-            BACK TO THE BEGINNING
-            <span class="button-arrow">↑</span>
-        </a>
-
-    </div>
-
-</section>
 
 </main>
 
-
-<!-- ==========================================
-     IMAGE LIGHTBOX
-========================================== -->
-
-<div class="lightbox"
-     id="lightbox"
-     aria-hidden="true">
-
-    <button class="lightbox-close"
-            id="lightboxClose"
-            aria-label="Close image viewer">✕</button>
-
-    <button class="lightbox-prev"
-            id="lightboxPrev"
-            aria-label="Previous image">‹</button>
-
-    <img id="lightboxImage"
-         src=""
-         alt="Expanded Christmas screenshot">
-
-    <button class="lightbox-next"
-            id="lightboxNext"
-            aria-label="Next image">›</button>
-
-    <div class="lightbox-counter"
-         id="lightboxCounter"></div>
-
-</div>
-
-
-<!-- ==========================================
-     FOOTER
-========================================== -->
-
 <footer class="footer">
-
-    <div class="footer-main">
-
-        <a href="#home" class="footer-wordmark">
-
-            <img src="./logo-long.png"
-                 alt="The Game 2026"
-                 class="footer-logo">
-
-        </a>
-
-        <p>A Minecraft Christmas experience.</p>
-
-        <a href="#home" class="footer-top-link">
-            BACK TO TOP ↑
-        </a>
-
-    </div>
-
-    <div class="footer-bottom">
-
-        <span>© 2026 THE GAME 2026</span>
-
-        <span>MADE WITHIN THE WORLD OF MINECRAFT</span>
-
-        <span>CHRISTMAS EXPERIENCE</span>
-
-    </div>
-
+    AN EXPERIENCE BY <span>✦</span> THE GAME 2026
 </footer>
 
+<script>
+/* =================================
+   WARP SPEED PARTICLES
+================================= */
 
-<!-- EXISTING JAVASCRIPT -->
-<script src="script.js"></script>
+const canvas = document.getElementById("warp");
+const ctx = canvas.getContext("2d");
 
+let width, height, particles = [];
+
+function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = innerWidth;
+    height = innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    particles = Array.from({length: 125}, () => ({
+        angle: Math.random() * Math.PI * 2,
+        distance: Math.random() * Math.max(width,height) * .8,
+        speed: Math.random() * 2.1 + .6,
+        size: Math.random() * 1.4 + .3,
+        hue: Math.random() > .5 ? 185 : 270
+    }));
+}
+
+function draw() {
+    ctx.clearRect(0,0,width,height);
+
+    const cx = width * .5;
+    const cy = height * .43;
+
+    particles.forEach(p => {
+        const previous = p.distance;
+
+        p.distance += p.speed * (1 + p.distance / 110);
+
+        const x = cx + Math.cos(p.angle) * p.distance;
+        const y = cy + Math.sin(p.angle) * p.distance;
+
+        const oldX = cx + Math.cos(p.angle) * previous;
+        const oldY = cy + Math.sin(p.angle) * previous;
+
+        const alpha = Math.min(.55, p.distance / 450);
+
+        ctx.beginPath();
+        ctx.moveTo(oldX,oldY);
+        ctx.lineTo(x,y);
+
+        ctx.strokeStyle = `hsla(${p.hue},95%,78%,${alpha})`;
+        ctx.lineWidth = p.size;
+        ctx.stroke();
+
+        if (
+            p.distance > Math.max(width,height) * .8
+        ) {
+            p.distance = Math.random() * 35;
+            p.angle = Math.random() * Math.PI * 2;
+            p.speed = Math.random() * 2.1 + .6;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+resize();
+draw();
+
+window.addEventListener("resize",resize);
+</script>
 
 </body>
 </html>
